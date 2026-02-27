@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://dalpxipn7bw1x"]
+
+[ext_resource type="Script" uid="uid://byff3f8g6atj5" path="res://shaders/Tutorial/Sky/multisun_test.gd" id="1_dsa4p"]
+[ext_resource type="Shader" uid="uid://cs4ciatf2bv80" path="res://shaders/Tutorial/Sky/infiniteSunsNoise.gdshader" id="2_8ggwh"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8ggwh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_agneq"]
+shader = ExtResource("2_8ggwh")
+shader_parameter/suns_tex = SubResource("NoiseTexture2D_8ggwh")
+
+[sub_resource type="Sky" id="Sky_agneq"]
+sky_material = SubResource("ShaderMaterial_agneq")
+
+[sub_resource type="Environment" id="Environment_rqsg7"]
+background_mode = 2
+sky = SubResource("Sky_agneq")
+
+[sub_resource type="Gradient" id="Gradient_8ggwh"]
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0.1, 0.3, 0.5, 0.7, 0.9)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_agneq"]
+noise_type = 5
+frequency = 0.0001
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rqsg7"]
+width = 4
+height = 12
+noise = SubResource("FastNoiseLite_agneq")
+color_ramp = SubResource("Gradient_8ggwh")
+seamless = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_1yp4m"]
+
+[node name="Node" type="Node3D" unique_id=1192644275]
+script = ExtResource("1_dsa4p")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=394583681]
+environment = SubResource("Environment_rqsg7")
+
+[node name="Lights" type="Node3D" parent="." unique_id=854194791]
+
+[node name="Red" type="DirectionalLight3D" parent="Lights" unique_id=313034520]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.3
+light_angular_distance = 1.0
+
+[node name="Green" type="DirectionalLight3D" parent="Lights" unique_id=1457380444]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+light_color = Color(0, 1, 0, 1)
+light_energy = 0.3
+light_angular_distance = 2.0
+
+[node name="Blue" type="DirectionalLight3D" parent="Lights" unique_id=299150386]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 0, 0)
+light_color = Color(0, 0, 1, 1)
+light_energy = 0.3
+light_angular_distance = 3.0
+
+[node name="Yellow" type="DirectionalLight3D" parent="Lights" unique_id=853155759]
+light_color = Color(1, 1, 0, 1)
+light_energy = 0.3
+light_angular_distance = 4.0
+
+[node name="Pink" type="DirectionalLight3D" parent="Lights" unique_id=1795285021]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 0, 0, 0)
+light_color = Color(1, 0.17923622, 1, 1)
+light_energy = 0.3
+light_angular_distance = 5.0
+light_negative = true
+
+[node name="Cyan" type="DirectionalLight3D" parent="Lights" unique_id=2046794348]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, 0, 0, 0)
+light_color = Color(0, 1, 1, 1)
+light_energy = 0.3
+light_angular_distance = 6.0
+
+[node name="White" type="DirectionalLight3D" parent="Lights" unique_id=1687796307]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+light_energy = 0.3
+light_angular_distance = 7.0
+
+[node name="Black" type="DirectionalLight3D" parent="Lights" unique_id=492579370]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+light_color = Color(0, 0, 0, 1)
+light_energy = 0.3
+light_angular_distance = 8.0
+light_negative = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=317257189]
+
+[node name="Noise" type="TextureRect" parent="CanvasLayer" unique_id=1075003293]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 256.0
+texture = SubResource("NoiseTexture2D_rqsg7")
+expand_mode = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1367660211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.79465413, 0.6840762, 3.955777)
+mesh = SubResource("BoxMesh_1yp4m")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=528983707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.79465413, 0.6840762, -5.316386)
+mesh = SubResource("BoxMesh_1yp4m")
+
+[node name="Timer" type="Timer" parent="." unique_id=1696872774]
+process_callback = 0
+autostart = true
+
+[node name="Node" type="Node" parent="." unique_id=40424843]
+
+[node name="Camera3D" type="Camera3D" parent="Node" unique_id=1709790251]
+transform = Transform3D(-0.9081357, -0.30721107, -0.28444833, -0.073611334, 0.7859757, -0.61385965, 0.4121539, -0.53652924, -0.73638684, 0, 0, 0)
+current = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
